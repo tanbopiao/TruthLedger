@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "truthledger"
-version = "0.1.0"
-description = "TruthLedger — governance for an AI agent's truth store: whitelist firewall, provenance audit, multi-source immortality guard, 4-phase governance loop."
+version = "0.2.0"
+description = "TruthLedger — governance and truth-engine operators for an AI agent's truth store: whitelist firewall, provenance audit, immortality guard, governance loop, three-level compression, Merkle-DAG confirmation chain, axiom checks, SM-BS drift contract, purity scoring."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"

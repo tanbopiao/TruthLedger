@@ -20,6 +20,7 @@ TruthLedger addresses all three with four orthogonal primitives, distilled from 
 | **`provenance`** | 5-dimension verification — existence, version (anti-rollback), timestamp, SHA256 content integrity, upload-receipt match |
 | **`immortality`** | N-source registry consistency: snapshot / verify / restore against one authoritative copy, with an "immortality index" (0–100) |
 | **`governance`** | 4-phase loop — audit (category/coverage analysis) → distill (weighted scoring, cloud-dedup) → purge (probe/test-key detection) → consolidate (JSON+Markdown ledger) |
+| **`truth_engine`** | Truth-engine operators — three-level compression (L1 verbatim / L2 extractive / L3 kernel cipher), SHA256 + Merkle-DAG + eFuse confirmation chain, four-layer axiom checks, patrol-level drift thresholds (5/10/20%), SM-BS mapping-level drift contract, rule-based purity scoring |
 
 ### Security posture
 
@@ -68,6 +69,7 @@ Requirements: Python 3.10+, **zero dependencies**.
 | **`provenance`** | 五维溯源校验 — 存在性、版本（防回滚）、时间戳、SHA256 内容完整性、上报回执核对 |
 | **`immortality`** | 多源注册表一致性：快照 / 校验 / 自动恢复（以权威源为准），输出「不灭指数」0–100 |
 | **`governance`** | 四阶段闭环 — 体检（类别/覆盖率分析）→ 提炼（四维加权评分、云端去重）→ 净化（探针/测试 key 识别）→ 固化（JSON+Markdown 台账） |
+| **`truth_engine`** | 真值引擎算子 — 三级压缩（L1 原文卡 / L2 规则压缩 / L3 内核密文）、SHA256＋Merkle-DAG＋eFuse 确权链、四层公理校验、巡检级漂移阈值（5/10/20%）、SM-BS 映射级漂移契约、规则版纯度评分 |
 
 ### 安全姿态
 
@@ -102,9 +104,53 @@ guard.audit()
 
 ---
 
+## Truth engine operators (v0.2)
+
+```python
+from truthledger import TruthEntry, MerkleDAG, compress_l3, axiom_check
+from truthledger import CoordinateSnapshot, compare_snapshots, purity_score
+
+# 1. Register truths on an append-only Merkle chain; fuse what must never change
+dag = MerkleDAG()
+dag.append(TruthEntry(truth_id="T1", truth_type="fact",
+                      content="退款时效指从申请提交到款项到账的整个周期。",
+                      source="doc-2026Q4", ts="2026-12-03T12:00:00+08:00"))
+dag.fuse("T1")                      # eFuse: read-only from now on
+print(dag.root())                   # Merkle root covers the whole history
+print(dag.verify())                 # recompute every hash -> True
+
+# 2. Three-level compression
+entry = dag.get("T1")
+print(compress_l1(entry).content)   # verbatim card
+print(compress_l2(entry).content)   # extractive ultra-short (rule version)
+print(compress_l3(entry).content)   # Ω₀⊂⊙∞⊂Ω|<sha256>
+
+# 3. Axiom checks (L0 fixpoint / L1 temporal / L2 recompute / L3 hook)
+print(axiom_check(dag))
+
+# 4. SM-BS mapping-level drift: pluggable encoder snapshots, never fabricated
+s1 = CoordinateSnapshot("Q1", "enc-v1", {"退款时效": [0.90, 0.20, 0.35, 0.05]})
+s2 = CoordinateSnapshot("Q2", "enc-v1", {"退款时效": [0.55, 0.70, 0.45, 0.07]})
+r = compare_snapshots(s1, s2, "退款时效",
+                      refs={"近义": [[0.92, 0.18, 0.33, 0.05]],
+                            "对立": [[0.12, 0.90, 0.30, 0.02]]})
+print(r["drift_rate"], r["level"], r["direction"])   # e.g. 40.3 suspend reverse
+# different encoder version -> needs_calibration, drift_rate=None (refuses to lie)
+
+# 5. Purity scoring (rule version)
+print(purity_score(entry)["purity"])
+```
+
+**Honest boundaries.** The metric tensor `g_ij` and the semantic encoder stay
+external — the operator only accepts version-tagged coordinate snapshots and
+refuses to compare across encoder versions. L2 deep compression and L3
+semantic checks are injectable interfaces. Drift thresholds (5/10/20%) are
+empirical values from the whitepapers; recalibrate on your own corpus.
+
 ## 来源与治理
 
 - 本仓库从 [ZONGYUAN-ROOT](https://atomgit.com/zongyuangen/ZONGYUAN-ROOT)（branch `converge-20260928`）提炼：`07_代码与脚本/truth_firewall.py` · `truth_governance.py` · `truth_provenance_audit.py` · `truth_immortality_guard.py` · `truth_distill_engine.py`
+- 技术白皮书（官网）：[真值引擎白皮书 V3.0](https://www.huodouai.com/whitepaper/truth-value-engine-whitepaper.html) · [真值引擎 V2](https://www.huodouai.com/whitepaper/truth-value-engine-v2.html) · [全域真值引擎 V2](https://www.huodouai.com/whitepaper/global-truth-engine-v2.html) · [真值蒸馏 Worker 闭环](https://www.huodouai.com/whitepaper/truth-distill-worker-closed-loop.html) · [SM-BS 语义黎曼流形双向稳态映射](https://www.huodouai.com/whitepaper/sm-bs-riemannian-mapping.html) · [语义漂移度量](https://www.huodouai.com/whitepaper/semantic-drift-metric.html)
 - 遵循「元极恒一」治理规范：基准资产只读、衍生独立建库、提炼中移除全部明文凭证
 - 许可：Apache-2.0
 ---
