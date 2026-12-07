@@ -1,5 +1,11 @@
 # TruthLedger
 
+[![PyPI version](https://img.shields.io/pypi/v/truthledger.svg)](https://pypi.org/project/truthledger/)
+[![Downloads](https://img.shields.io/pypi/dm/truthledger.svg)](https://pypistats.org/packages/truthledger)
+[![License](https://img.shields.io/pypi/l/truthledger.svg)](https://pypi.org/project/truthledger/)
+[![Python](https://img.shields.io/pypi/pyversions/truthledger.svg)](https://pypi.org/project/truthledger/)
+
+
 > **Governance for an AI agent's truth store — firewall, provenance, immortality.**
 >
 > AI 记忆真值库的治理套件：白名单防火墙 + 溯源校验 + 多源不灭守卫。
