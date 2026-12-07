@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "truthledger"
-version = "0.2.0"
-description = "TruthLedger — governance and truth-engine operators for an AI agent's truth store: whitelist firewall, provenance audit, immortality guard, governance loop, three-level compression, Merkle-DAG confirmation chain, axiom checks, SM-BS drift contract, purity scoring."
+version = "0.2.2"
+description = "Governance for an AI agent's truth store: whitelist firewall, provenance audit, drift guard, purity scoring. Pure stdlib."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
@@ -14,9 +14,18 @@ keywords = ["ai-safety", "agent", "memory", "provenance", "audit", "governance"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
     "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://www.huodouai.com"
+Repository = "https://github.com/tanbopiao/truthledger"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
