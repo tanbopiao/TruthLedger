@@ -169,3 +169,9 @@ empirical values from the whitepapers; recalibrate on your own corpus.
 
 <p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
 <!-- PORTAL:END -->
+
+
+## Contact / 联系
+
+- Email: [195162494@qq.com](mailto:195162494@qq.com)
+- Website / 官网: [huodouai.com](https://www.huodouai.com)
